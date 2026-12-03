@@ -60,7 +60,9 @@ pip install SimpleITK==2.2.1
 pip install torch==2.5.0  # repeat this even if you installed torch earlier
 pip install acvl_utils==0.2.3
 pip install numpy==1.26.4
+pip install huggingface_hub
 ```
+Note: Yes, there is a cleaner solution with requirements.txt. This is the minimally viable product I have released.
 
 ### Dataset Preparation
 1. Download your images from PACS (typically exported as a `DICOM` folder)
@@ -90,7 +92,25 @@ pip install numpy==1.26.4
    </ol>
 
 ## Run Inference via nnUNetv2
-Open Terminal or PowerShell and run:
-```bash
-nnUNetv2_predict_from_modelfolder -f all -i {path/to/images} -o {path/to/output} -m {path/to/models/folder}
-```
+
+1. Download the model from Hugging Face in Python:
+
+   ```python
+   from huggingface_hub import snapshot_download
+
+   snapshot_download(
+       repo_id="brianwskim/cas_v1.0",
+       allow_patterns="models/*",
+       local_dir=".",
+   )
+   ```
+
+2. Open Terminal/PowerShell and run:
+
+   ```bash
+   nnUNetv2_predict_from_modelfolder -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"
+   ```
+
+   - `-i`: folder of input images, named `*_0000.nii.gz`
+   - `-o`: folder where segmentations are saved
+   - `-m`: model folder containing `plans.json`, `dataset.json` and `fold_all/`
