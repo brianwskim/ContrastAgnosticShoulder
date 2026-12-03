@@ -58,8 +58,9 @@ pip install nnunetv2
 pip install blosc2
 pip install SimpleITK==2.2.1
 pip install torch==2.5.0  # repeat this even if you installed torch earlier
-pip install acvl_utils==0.2.3
+pip install acvl_utils==0.2.6
 pip install numpy==1.26.4
+pip install pandas==2.3.3
 pip install huggingface_hub
 ```
 Note: Yes, there is a cleaner solution with requirements.txt. This is the minimally viable product I have released.
@@ -94,7 +95,10 @@ Note: Yes, there is a cleaner solution with requirements.txt. This is the minima
 ## Run Inference via nnUNetv2
 
 1. Download the model from Hugging Face in Python:
-
+   ```bash
+   python
+   ```
+   You may change local_dir to any folder where you would like to save the model
    ```python
    from huggingface_hub import snapshot_download
 
@@ -104,12 +108,18 @@ Note: Yes, there is a cleaner solution with requirements.txt. This is the minima
    )
    ```
 
-2. Open Terminal/PowerShell and run:
-
-   ```bash
-   nnUNetv2_predict_from_modelfolder -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"
-   ```
-
+3. Open Terminal/PowerShell and run:
+      <ol type="a">
+         <li><strong>NVIDIA GPU:</strong> <code>nnUNetv2_predict_from_modelfolder -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"</code></li>
+         <li><strong>MacOS integrated GPU:</strong> <code>nnUNetv2_predict_from_modelfolder -device mps -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"</code></li>
+         <li><strong>CPU only:</strong> <code>nnUNetv2_predict_from_modelfolder -device cpu -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"</code></li>
+       </ol>
    - `-i`: folder of input images, named `*_0000.nii.gz`
    - `-o`: folder where segmentations are saved
    - `-m`: model folder containing `plans.json`, `dataset.json` and `fold_all/`
+  
+   For example, if you have images in a folder called "test/images" in Downloads, want to save it in a folder called "test/labels" and you saved the CAS model in the default location:
+   ```bash
+   nnUNetv2_predict_from_modelfolder -f all -i "Downloads/test/images" -o "Downloads/test/labels" -m "cas_v1.0"
+   ```
+   Note: On MacOS, you would add "-device mps" as an argument
