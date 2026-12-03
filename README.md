@@ -100,8 +100,7 @@ Note: Yes, there is a cleaner solution with requirements.txt. This is the minima
 
    snapshot_download(
        repo_id="brianwskim/cas_v1.0",
-       allow_patterns="models/*",
-       local_dir=".",
+       local_dir="cas_v1.0",
    )
    ```
 
