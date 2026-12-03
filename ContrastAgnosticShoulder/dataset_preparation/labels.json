@@ -1,0 +1,15 @@
+{
+    "background": 0,
+    "supraspinatus": 1,
+    "subscapularis": 2,
+    "infraspinatus": 3,
+    "teres minor": 4,
+    "deltoid": 5,
+    "teres major": 6,
+    "scapula": 7,
+    "clavicle": 8,
+    "humerus": 9,
+    "triceps brachii": 10,
+    "upper trapezius": 11,
+    "biceps brachii": 12
+}

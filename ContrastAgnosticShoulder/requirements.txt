@@ -1,0 +1,13 @@
+# Install PyTorch for your CUDA version first: https://pytorch.org
+torch<2.7  # nnU-Net 2.5.2 training fails with newer torch (tested failure: 2.8)
+nnunetv2==2.5.2
+blosc2
+torch==2.5.0
+scikit-learn==1.7.2
+acvl_utils==0.2.6
+numpy==1.26.4
+pandas==2.3.3
+nibabel==5.3.2
+SimpleITK==2.2.1
+scipy
+huggingface_hub
