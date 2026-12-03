@@ -32,21 +32,21 @@ The **Contrast-Agnostic Shoulder (CAS)** model automates the segmentation of 12 
 ## Installation
 
 ### Pre-CAS
-1. Download **3D Slicer** for your operating system
-2. Download **Miniconda**
-3. Download **PyTorch** *(choose Stable, Pip, and CUDA 12.6 if available)*
+
+1. Download **[3D Slicer](https://download.slicer.org)** or **[ITK Snap](https://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.SNAP4) (lightweight)** for your operating system
+2. Download **[Miniconda](https://www.anaconda.com/download?installer=miniconda)**
+3. Download **[PyTorch]([https://www.anaconda.com/download?installer=miniconda](https://pytorch.org/get-started/locally/))**
+   - **NVIDIA GPU:** Choose Stable, Pip, and CUDA 13.2 if available
+   - **macOS:** Choose Stable, Pip, and Default
 4. Download **dcm2niix**
-5. Prepare for DICOM-to-NIfTI conversion:
-   <ol type="a">
-     <li>It is important to convert the DICOM series to a compressed NIfTI format (<code>.nii.gz</code>) to follow file structure conventions and allow CAS to work properly.</li>
-     <li>I recommend installing <code>dcm2niix</code> via Terminal/PowerShell:
-       <ol type="i">
-         <li><strong>Linux:</strong> <code>curl -fLO https://github.com/rordenlab/dcm2niix/releases/latest/download/dcm2niix_lnx.zip</code></li>
-         <li><strong>macOS:</strong> <code>curl -fLO https://github.com/rordenlab/dcm2niix/releases/latest/download/macos_dcm2niix.pkg</code></li>
-         <li><strong>Windows:</strong> <code>curl -fLO https://github.com/rordenlab/dcm2niix/releases/latest/download/dcm2niix_win.zip</code></li>
-       </ol>
-     </li>
-   </ol>
+   - I recommend installing `dcm2niix` via miniconda:
+     ```bash
+     conda install -c conda-forge dcm2niix
+     ```
+   - Terminal/PowerShell (as of December 2026, these are not working):
+     - **Linux:** `curl -fLO https://github.com/rordenlab/dcm2niix/releases/latest/download/dcm2niix_lnx.zip`
+     - **macOS:** `curl -fLO https://github.com/rordenlab/dcm2niix/releases/latest/download/macos_dcm2niix.pkg`
+     - **Windows:** `curl -fLO https://github.com/rordenlab/dcm2niix/releases/latest/download/dcm2niix_win.zip`
 
 ### Set Up Miniconda Environment
 Open Terminal or PowerShell and run each command sequentially:
@@ -93,12 +93,16 @@ Note: Yes, there is a cleaner solution with requirements.txt. This is the minima
    </ol>
 
 ## Run Inference via nnUNetv2
-
-1. Download the model from Hugging Face in Python:
+### Download the model
+1. Open Python:
    ```bash
    python
    ```
-   You may change local_dir to any folder where you would like to save the model
+> [!IMPORTANT]
+> By default, the model will save in your current working directory. If you have not used `cd` to change, it will likely be in /Users/{username} or /home/{username}.
+> You may change the `local_dir` argument if you'd like to save the model elsewhere.
+
+2. Open Python: 
    ```python
    from huggingface_hub import snapshot_download
 
@@ -107,19 +111,30 @@ Note: Yes, there is a cleaner solution with requirements.txt. This is the minima
        local_dir="cas_v1.0",
    )
    ```
+### Run model
 
-3. Open Terminal/PowerShell and run:
-      <ol type="a">
-         <li><strong>NVIDIA GPU:</strong> <code>nnUNetv2_predict_from_modelfolder -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"</code></li>
-         <li><strong>MacOS integrated GPU:</strong> <code>nnUNetv2_predict_from_modelfolder -device mps -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"</code></li>
-         <li><strong>CPU only:</strong> <code>nnUNetv2_predict_from_modelfolder -device cpu -f all -i "path/to/images" -o "path/to/output" -m "path/to/models/folder"</code></li>
-       </ol>
-   - `-i`: folder of input images, named `*_0000.nii.gz`
-   - `-o`: folder where segmentations are saved
-   - `-m`: model folder containing `plans.json`, `dataset.json` and `fold_all/`
-  
-   For example, if you have images in a folder called "test/images" in Downloads, want to save it in a folder called "test/labels" and you saved the CAS model in the default location:
+1. If you are still in the Python interpreter after downloading the model, exit back to your terminal shell:
+   ```python
+   exit()
+   
+2. Based on your hardware, run one of the following commands to segment your images:
+   
+| Argument | Description | Example |
+| :--- | :--- | :--- |
+| `INPUT_DIR` | Input folder containing images named `*_0000.nii.gz` | `Downloads/test/images` |
+| `OUTPUT_DIR` | Output folder where segmentations will be saved | `Downloads/test/labels` |
+| `MODEL_DIR` | Model folder containing `plans.json`, `dataset.json`, and `fold_all/` | `cas_v1.0` |
+
+   <ol type="a">
+     <li><strong>NVIDIA GPU:</strong> <code>nnUNetv2_predict_from_modelfolder -f all -i &lt;INPUT_DIR&gt; -o &lt;OUTPUT_DIR&gt; -m &lt;MODEL_DIR&gt;</code></li>
+     <li><strong>macOS integrated GPU:</strong> <code>nnUNetv2_predict_from_modelfolder -device mps -f all -i &lt;INPUT_DIR&gt; -o &lt;OUTPUT_DIR&gt; -m &lt;MODEL_DIR&gt;</code></li>
+     <li><strong>CPU only:</strong> <code>nnUNetv2_predict_from_modelfolder -device cpu -f all -i &lt;INPUT_DIR&gt; -o &lt;OUTPUT_DIR&gt; -m &lt;MODEL_DIR&gt;</code></li>
+   </ol>
+
+
+
+   **Example** (NVIDIA GPU, using folders in `Downloads` and the default model location):
+
    ```bash
    nnUNetv2_predict_from_modelfolder -f all -i "Downloads/test/images" -o "Downloads/test/labels" -m "cas_v1.0"
    ```
-   Note: On MacOS, you would add "-device mps" as an argument
