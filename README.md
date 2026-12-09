@@ -1,8 +1,8 @@
 # ContrastAgnosticShoulder (CAS)
 
-> **Citation:** If you use this model or workflow in your research, please cite:
-> Kim et al. (2025). DOI: [10.1016/j.jse.2024.12.033](https://doi.org/10.1016/j.jse.2024.12.033)
-> and also cite [nnU-Net v2](https://github.com/MIC-DKFZ/nnUNet).
+> **Citation:** If you use this model or workflow in your research, please cite 2 publications:<br>
+> Kim et al. (_n.d._). _Under Review_. doi:TBC<br>
+> Isensee et al. (2021). [doi:10.1038/s41592-020-01008-z](https://doi.org/10.1038/s41592-020-01008-z)
 
 <div align="center">
 
@@ -24,6 +24,9 @@
 </div>
 
 ---
+## 0. Preface
+This is a streamlined guide for using the contrast-agnostic shoulder segmentation model for MRI and CT datasets. If you wish to view the dataset preparation script or bash scripts used in the study, refer to the [ContrastAgnosticShoulder](./ContrastAgnosticShoulder/) folder within this repo.
+
 
 ## 1. Installation
 
