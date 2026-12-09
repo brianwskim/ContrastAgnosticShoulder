@@ -1,0 +1,12 @@
+torch==2.5.0
+nnunetv2==2.5.2
+blosc2
+acvl_utils==0.2.6
+numpy==1.26.4
+pandas==2.3.3
+openpyxl
+scikit-learn==1.7.2
+nibabel==5.3.2
+SimpleITK==2.2.1
+scipy
+huggingface_hub
